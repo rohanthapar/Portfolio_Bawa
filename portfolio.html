@@ -1,0 +1,1161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rohan Bawa — Product Manager</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #06060a;
+  --bg2: #08080e;
+  --surface: rgba(255,255,255,0.025);
+  --surface2: rgba(255,255,255,0.04);
+  --surface3: rgba(255,255,255,0.06);
+  --border: rgba(255,255,255,0.06);
+  --border2: rgba(255,255,255,0.10);
+  --border-accent: rgba(244,121,32,0.3);
+  --text: #f0f0f5;
+  --text-dim: #7878a0;
+  --text-dimmer: #404058;
+  --accent: #f47920;
+  --accent-h: #ff8f3a;
+  --accent-d: #d96810;
+  --accent-glow: rgba(244,121,32,0.18);
+  --green: #2dbb6b;
+  --font-d: 'Playfair Display', Georgia, serif;
+  --font-b: 'Inter', -apple-system, sans-serif;
+  --radius: 16px;
+  --radius-sm: 10px;
+  --radius-xs: 6px;
+}
+*,*::before,*::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { font-family:var(--font-b); background:var(--bg); color:var(--text); line-height:1.7; -webkit-font-smoothing:antialiased; overflow-x:hidden; }
+::selection { background:var(--accent); color:var(--bg); }
+a { color:inherit; text-decoration:none; }
+img { max-width:100%; display:block; }
+
+/* Progress bar */
+#progress-bar { position:fixed; top:0; left:0; z-index:9999; height:2px; width:0%; background:linear-gradient(90deg,var(--accent),var(--accent-h)); transition:width 0.1s linear; pointer-events:none; }
+
+/* Grain overlay */
+body::after { content:''; position:fixed; inset:0; pointer-events:none; z-index:9997; opacity:0.022; background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); background-size:200px 200px; }
+
+/* === NAV: floating pill === */
+nav {
+  position:fixed; top:1.4rem; left:50%; transform:translateX(-50%);
+  z-index:1000; display:flex; align-items:center; gap:0;
+  background:rgba(6,6,10,0.72);
+  backdrop-filter:blur(28px) saturate(180%);
+  -webkit-backdrop-filter:blur(28px) saturate(180%);
+  border:1px solid rgba(255,255,255,0.08);
+  border-radius:100px;
+  padding:0.5rem 0.55rem 0.5rem 1.3rem;
+  box-shadow:0 4px 32px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.05);
+  white-space:nowrap;
+  transition:background 0.3s, box-shadow 0.3s;
+}
+nav.scrolled { background:rgba(6,6,10,0.9); box-shadow:0 4px 40px rgba(0,0,0,0.7), inset 0 1px 0 rgba(255,255,255,0.08); }
+.nav-logo { font-family:var(--font-d); font-size:1.05rem; font-weight:900; color:var(--text); }
+.nav-logo span { color:var(--accent); }
+.nav-sep { width:1px; height:18px; background:rgba(255,255,255,0.1); margin:0 0.9rem; }
+.nav-links { display:flex; list-style:none; align-items:center; gap:0.1rem; }
+.nav-links a { font-size:0.77rem; font-weight:500; letter-spacing:0.04em; color:var(--text-dim); padding:0.42rem 0.75rem; border-radius:100px; transition:all 0.2s; }
+.nav-links a:hover, .nav-links a.active { color:var(--text); background:rgba(255,255,255,0.07); }
+.nav-cta { margin-left:0.3rem; padding:0.42rem 1.1rem !important; background:var(--accent) !important; color:var(--bg) !important; border-radius:100px !important; font-weight:600 !important; transition:background 0.2s, transform 0.2s !important; }
+.nav-cta:hover { background:var(--accent-h) !important; transform:translateY(-1px) !important; color:var(--bg) !important; }
+.nav-toggle { display:none; align-items:center; justify-content:center; width:32px; height:32px; border:none; background:transparent; cursor:pointer; margin-left:0.4rem; padding:0; }
+.nav-toggle span { display:block; width:18px; height:2px; background:var(--text-dim); border-radius:2px; position:relative; transition:background 0.2s; }
+.nav-toggle span::before, .nav-toggle span::after { content:''; position:absolute; width:18px; height:2px; background:var(--text-dim); border-radius:2px; left:0; transition:transform 0.3s, top 0.3s; }
+.nav-toggle span::before { top:-5px; }
+.nav-toggle span::after { top:5px; }
+.nav-toggle.active span { background:transparent; }
+.nav-toggle.active span::before { top:0; transform:rotate(45deg); background:var(--accent); }
+.nav-toggle.active span::after { top:0; transform:rotate(-45deg); background:var(--accent); }
+
+/* Reveal */
+.reveal { opacity:0; transform:translateY(24px); transition:opacity 0.7s cubic-bezier(.22,1,.36,1), transform 0.7s cubic-bezier(.22,1,.36,1); }
+.reveal.visible { opacity:1; transform:none; }
+.reveal-delay-1{transition-delay:0.1s;} .reveal-delay-2{transition-delay:0.2s;} .reveal-delay-3{transition-delay:0.3s;} .reveal-delay-4{transition-delay:0.4s;} .reveal-delay-5{transition-delay:0.5s;}
+
+/* === HERO === */
+.hero { min-height:100vh; display:flex; flex-direction:column; justify-content:center; padding:8rem 5rem 5rem; position:relative; overflow:hidden; }
+
+/* Gradient orbs */
+.orb { position:absolute; border-radius:50%; pointer-events:none; }
+.orb-1 { width:800px; height:800px; top:-20%; right:-12%; background:radial-gradient(circle, rgba(244,121,32,0.10) 0%, rgba(244,121,32,0.03) 45%, transparent 70%); filter:blur(70px); transition:transform 0.3s ease-out; }
+.orb-2 { width:550px; height:550px; bottom:-15%; left:-8%; background:radial-gradient(circle, rgba(90,40,200,0.08) 0%, transparent 65%); filter:blur(90px); transition:transform 0.3s ease-out; }
+.orb-3 { width:350px; height:350px; top:55%; left:42%; background:radial-gradient(circle, rgba(244,121,32,0.06) 0%, transparent 65%); filter:blur(60px); transition:transform 0.3s ease-out; }
+
+/* Hero badge */
+.hero-badge { display:inline-flex; align-items:center; gap:0.55rem; padding:0.38rem 0.95rem; background:rgba(244,121,32,0.07); border:1px solid rgba(244,121,32,0.22); border-radius:100px; font-size:0.72rem; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:var(--accent); margin-bottom:2rem; }
+.badge-dot { width:6px; height:6px; border-radius:50%; background:var(--accent); flex-shrink:0; animation:pulse 2s ease infinite; }
+@keyframes pulse { 0%,100%{opacity:1;transform:scale(1);} 50%{opacity:0.5;transform:scale(0.75);} }
+
+/* Hero heading */
+.hero h1 { font-family:var(--font-d); font-size:clamp(2.8rem, 6vw, 5.2rem); font-weight:900; line-height:1.07; letter-spacing:-0.025em; margin-bottom:1.8rem; max-width:900px; }
+.hero h1 .line { display:block; }
+.hero h1 .grad { background:linear-gradient(135deg, #f47920 0%, #ffaa60 40%, #f47920 100%); background-size:250% auto; -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; animation:shimmer 5s linear infinite; }
+@keyframes shimmer { to { background-position:250% center; } }
+
+.hero-sub { font-size:1.05rem; color:var(--text-dim); max-width:560px; line-height:1.88; margin-bottom:2.8rem; }
+.hero-sub strong { color:var(--text); font-weight:500; }
+
+/* Stats row */
+.hero-stats { display:flex; gap:0; flex-wrap:wrap; margin-bottom:3rem; width:fit-content; border:1px solid rgba(255,255,255,0.07); border-radius:var(--radius-sm); overflow:hidden; background:rgba(255,255,255,0.015); backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px); }
+.h-stat { padding:1.1rem 1.8rem; border-right:1px solid rgba(255,255,255,0.07); }
+.h-stat:last-child { border-right:none; }
+.h-stat-num { font-family:var(--font-d); font-size:1.7rem; font-weight:800; color:var(--accent); line-height:1; display:block; margin-bottom:0.3rem; }
+.h-stat-label { font-size:0.64rem; text-transform:uppercase; letter-spacing:0.1em; color:var(--text-dimmer); font-weight:500; }
+
+/* Buttons */
+.btn { display:inline-flex; align-items:center; gap:0.5rem; padding:0.72rem 1.6rem; border-radius:8px; font-size:0.88rem; font-weight:600; cursor:pointer; transition:all 0.25s cubic-bezier(.22,1,.36,1); border:none; text-decoration:none; }
+.btn-primary { background:var(--accent); color:var(--bg); box-shadow:0 4px 20px rgba(244,121,32,0.28); }
+.btn-primary:hover { background:var(--accent-h); transform:translateY(-2px); box-shadow:0 8px 36px rgba(244,121,32,0.38); }
+.btn-ghost { background:transparent; border:1px solid rgba(255,255,255,0.1); color:var(--text-dim); }
+.btn-ghost:hover { border-color:rgba(244,121,32,0.4); color:var(--accent); transform:translateY(-2px); }
+
+.hero-actions { display:flex; gap:1rem; flex-wrap:wrap; }
+
+/* === SECTIONS === */
+section { padding:6rem 5rem; position:relative; }
+.section-inner { max-width:1120px; margin:0 auto; }
+.section-kicker { font-size:0.68rem; text-transform:uppercase; letter-spacing:0.22em; color:var(--accent); margin-bottom:0.85rem; font-weight:600; display:flex; align-items:center; gap:0.7rem; }
+.section-kicker::before { content:''; display:block; width:22px; height:1px; background:var(--accent); }
+.section-title { font-family:var(--font-d); font-size:clamp(2rem, 3.5vw, 2.8rem); font-weight:800; line-height:1.15; letter-spacing:-0.02em; margin-bottom:1rem; }
+.section-desc { color:var(--text-dim); max-width:580px; font-size:0.97rem; line-height:1.85; }
+.section-divider { border:none; border-top:1px solid rgba(255,255,255,0.05); margin:0; }
+
+/* === ABOUT === */
+#about { background:var(--bg2); }
+.about-grid { display:grid; grid-template-columns:1fr 1fr; gap:4.5rem; margin-top:3.5rem; align-items:start; }
+.about-story p { color:var(--text-dim); font-size:0.97rem; line-height:1.92; margin-bottom:1.3rem; }
+.about-story p:last-child { margin-bottom:0; }
+.about-story strong { color:var(--text); font-weight:600; }
+.about-right { display:flex; flex-direction:column; gap:2rem; }
+
+/* Timeline */
+.timeline { position:relative; }
+.timeline::before { content:''; position:absolute; left:10px; top:6px; bottom:6px; width:1px; background:linear-gradient(to bottom, var(--accent), rgba(244,121,32,0.06)); }
+.tl-item { display:flex; gap:1.7rem; margin-bottom:1.8rem; position:relative; }
+.tl-dot { width:21px; height:21px; border-radius:50%; flex-shrink:0; border:2px solid var(--accent); background:var(--bg2); display:flex; align-items:center; justify-content:center; margin-top:2px; position:relative; z-index:1; }
+.tl-dot::after { content:''; width:7px; height:7px; border-radius:50%; background:var(--accent); display:block; }
+.tl-dot.dim { border-color:rgba(255,255,255,0.12); }
+.tl-dot.dim::after { background:rgba(255,255,255,0.2); }
+.tl-year { font-size:0.68rem; text-transform:uppercase; letter-spacing:0.12em; color:var(--accent); font-weight:600; margin-bottom:0.2rem; }
+.tl-year.dim { color:var(--text-dimmer); }
+.tl-role { font-size:0.93rem; font-weight:600; color:var(--text); line-height:1.3; }
+.tl-company { font-size:0.82rem; color:var(--text-dim); margin-top:0.15rem; }
+
+/* Interests */
+.interests { background:rgba(255,255,255,0.02); backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px); border:1px solid rgba(255,255,255,0.07); border-radius:var(--radius); padding:1.5rem 1.7rem; display:flex; flex-direction:column; gap:1.2rem; }
+.interests-title { font-size:0.63rem; text-transform:uppercase; letter-spacing:0.16em; color:var(--text-dimmer); font-weight:600; margin-bottom:0.2rem; }
+.interest-item { display:flex; align-items:flex-start; gap:1rem; }
+.int-icon { font-size:1.3rem; flex-shrink:0; margin-top:1px; }
+.int-name { font-size:0.9rem; font-weight:600; color:var(--text); margin-bottom:0.15rem; }
+.int-desc { font-size:0.8rem; color:var(--text-dim); line-height:1.65; }
+
+/* === CASE STUDIES === */
+#work { background:var(--bg); }
+.work-header { margin-bottom:3rem; }
+
+.cs-card {
+  position:relative;
+  border:1px solid rgba(255,255,255,0.06);
+  border-radius:var(--radius);
+  background:rgba(255,255,255,0.018);
+  margin-bottom:0.85rem;
+  overflow:hidden;
+  transition:border-color 0.3s, box-shadow 0.3s;
+}
+/* Left accent bar */
+.cs-card::before { content:''; position:absolute; left:0; top:0; bottom:0; width:3px; background:linear-gradient(to bottom, var(--accent), transparent); border-radius:3px 0 0 3px; opacity:0; transition:opacity 0.3s; }
+.cs-card:hover { border-color:rgba(255,255,255,0.10); box-shadow:0 8px 48px rgba(0,0,0,0.45); }
+.cs-card:hover::before { opacity:0.7; }
+.cs-card.open { border-color:rgba(244,121,32,0.28); box-shadow:0 12px 60px rgba(0,0,0,0.5), 0 0 0 1px rgba(244,121,32,0.07); }
+.cs-card.open::before { opacity:1; }
+
+.cs-trigger { padding:2rem 2.4rem; cursor:pointer; display:flex; align-items:flex-start; gap:1.8rem; width:100%; background:none; border:none; color:inherit; text-align:left; }
+.cs-trigger:focus { outline:none; }
+
+/* Big decorative number */
+.cs-num { font-family:var(--font-d); font-size:3.8rem; font-weight:900; line-height:1; flex-shrink:0; letter-spacing:-0.04em; transition:all 0.3s; background:linear-gradient(to bottom, rgba(244,121,32,0.13), rgba(244,121,32,0.03)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+.cs-card:hover .cs-num, .cs-card.open .cs-num { background:linear-gradient(to bottom, var(--accent), rgba(244,121,32,0.55)); -webkit-background-clip:text; background-clip:text; }
+
+.cs-head { flex:1; min-width:0; }
+.cs-tags { display:flex; gap:0.4rem; flex-wrap:wrap; margin-bottom:0.85rem; }
+.cs-tag { font-size:0.63rem; text-transform:uppercase; letter-spacing:0.1em; font-weight:600; padding:0.25rem 0.65rem; border-radius:100px; background:rgba(244,121,32,0.07); color:var(--accent); border:1px solid rgba(244,121,32,0.2); }
+.cs-tag-neutral { background:rgba(255,255,255,0.04); color:var(--text-dimmer); border:1px solid rgba(255,255,255,0.08); }
+.cs-name { font-family:var(--font-d); font-size:1.65rem; font-weight:800; letter-spacing:-0.02em; line-height:1.15; margin-bottom:0.55rem; }
+.cs-tagline { font-size:0.9rem; color:var(--text-dim); line-height:1.75; max-width:640px; }
+.cs-mini-metrics { display:flex; gap:2rem; margin-top:1.3rem; flex-wrap:wrap; }
+.mini-metric .val { font-family:var(--font-d); font-size:1.15rem; font-weight:800; color:var(--text); line-height:1; }
+.mini-metric .lbl { font-size:0.62rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--text-dimmer); margin-top:0.15rem; }
+
+.cs-chevron { flex-shrink:0; width:30px; height:30px; border-radius:50%; border:1px solid rgba(255,255,255,0.10); display:flex; align-items:center; justify-content:center; transition:transform 0.38s cubic-bezier(.22,1,.36,1), border-color 0.3s, background 0.3s; margin-top:6px; font-size:0.7rem; color:var(--text-dim); }
+.cs-card.open .cs-chevron { transform:rotate(180deg); border-color:var(--accent); background:rgba(244,121,32,0.1); color:var(--accent); }
+
+.cs-body { max-height:0; overflow:hidden; transition:max-height 0.65s cubic-bezier(.22,1,.36,1); }
+.cs-body-inner { border-top:1px solid rgba(255,255,255,0.06); padding:0 2.4rem 2.4rem; }
+
+/* Video embed */
+.video-wrap { width:100%; aspect-ratio:16/9; border-radius:12px; overflow:hidden; background:#080812; border:1px solid rgba(255,255,255,0.08); margin:2rem 0; position:relative; }
+.video-wrap iframe { width:100%; height:100%; display:block; border:none; }
+.video-placeholder { width:100%; height:100%; position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1rem; }
+.video-ph-ring { width:60px; height:60px; border-radius:50%; background:rgba(244,121,32,0.08); border:1px solid rgba(244,121,32,0.22); display:flex; align-items:center; justify-content:center; font-size:1.3rem; color:var(--accent); }
+.video-ph-text { font-size:0.83rem; color:var(--text-dimmer); }
+
+/* Case study body content */
+.cs-two-col { display:grid; grid-template-columns:1fr 1fr; gap:2.2rem; margin-bottom:2rem; }
+.cs-block-label { font-size:0.63rem; text-transform:uppercase; letter-spacing:0.16em; color:var(--accent); font-weight:600; margin-bottom:0.55rem; }
+.cs-block-text { font-size:0.88rem; color:var(--text-dim); line-height:1.88; }
+
+/* Flow */
+.flow-label { font-size:0.63rem; text-transform:uppercase; letter-spacing:0.16em; color:var(--accent); font-weight:600; margin-bottom:0.9rem; }
+.flow { display:flex; align-items:center; gap:0.45rem; flex-wrap:wrap; padding:1.2rem 1.5rem; background:rgba(255,255,255,0.02); border:1px solid rgba(255,255,255,0.06); border-radius:var(--radius-sm); margin-bottom:2rem; }
+.flow-step { background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.08); border-radius:var(--radius-xs); padding:0.42rem 0.8rem; font-size:0.78rem; font-weight:500; color:var(--text); white-space:nowrap; }
+.flow-arrow { color:var(--accent); font-size:0.88rem; flex-shrink:0; opacity:0.7; }
+
+/* Impact metrics */
+.impact-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(120px, 1fr)); gap:0.7rem; margin-top:2rem; padding-top:2rem; border-top:1px solid rgba(255,255,255,0.06); }
+.impact-card { background:rgba(255,255,255,0.025); border:1px solid rgba(255,255,255,0.07); border-radius:10px; padding:1.1rem; text-align:center; transition:border-color 0.2s, background 0.2s; }
+.impact-card:hover { border-color:rgba(244,121,32,0.3); background:rgba(244,121,32,0.04); }
+.impact-num { font-family:var(--font-d); font-size:1.4rem; font-weight:800; color:var(--accent); display:block; line-height:1; margin-bottom:0.35rem; }
+.impact-label { font-size:0.62rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--text-dimmer); }
+
+/* === SKILLS === */
+#skills { background:var(--bg2); }
+.skills-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.1rem; margin-top:3rem; }
+.skill-card { background:rgba(255,255,255,0.02); border:1px solid rgba(255,255,255,0.07); border-radius:var(--radius); padding:1.6rem; transition:border-color 0.3s, transform 0.3s, box-shadow 0.3s; }
+.skill-card:hover { border-color:rgba(244,121,32,0.22); transform:translateY(-3px); box-shadow:0 12px 40px rgba(0,0,0,0.45); }
+.skill-card-icon { font-size:1.5rem; margin-bottom:0.85rem; }
+.skill-card-title { font-size:0.88rem; font-weight:700; color:var(--text); margin-bottom:0.9rem; letter-spacing:-0.01em; }
+.skill-tags { display:flex; flex-wrap:wrap; gap:0.4rem; }
+.skill-tag { font-size:0.7rem; padding:0.25rem 0.65rem; border-radius:100px; background:rgba(255,255,255,0.04); color:var(--text-dim); border:1px solid rgba(255,255,255,0.08); font-weight:500; }
+.skill-tag.hi { background:rgba(244,121,32,0.07); color:var(--accent); border-color:rgba(244,121,32,0.2); }
+
+/* === CONTACT === */
+#contact { background:var(--bg); text-align:center; overflow:hidden; }
+.contact-orb { position:absolute; width:700px; height:700px; background:radial-gradient(circle, rgba(244,121,32,0.06) 0%, transparent 65%); filter:blur(80px); top:50%; left:50%; transform:translate(-50%,-50%); pointer-events:none; }
+.contact-inner { max-width:620px; margin:0 auto; position:relative; z-index:1; }
+.contact-inner .section-kicker { justify-content:center; }
+.contact-inner .section-kicker::before { display:none; }
+.contact-tagline { font-size:1rem; color:var(--text-dim); line-height:1.88; margin:1rem 0 2.5rem; }
+.contact-actions { display:flex; gap:1rem; justify-content:center; flex-wrap:wrap; }
+.contact-meta { margin-top:3rem; font-size:0.82rem; color:var(--text-dimmer); display:flex; justify-content:center; gap:2rem; flex-wrap:wrap; }
+.contact-meta a { color:var(--text-dim); transition:color 0.2s; }
+.contact-meta a:hover { color:var(--accent); }
+
+/* === FOOTER === */
+footer { padding:2rem 5rem; border-top:1px solid rgba(255,255,255,0.05); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; }
+footer p { color:var(--text-dimmer); font-size:0.78rem; }
+.footer-links { display:flex; gap:1.5rem; }
+.footer-links a { font-size:0.75rem; color:var(--text-dimmer); transition:color 0.2s; }
+.footer-links a:hover { color:var(--accent); }
+
+/* === RESPONSIVE === */
+@media (max-width:900px) {
+  .hero { padding:7rem 2.5rem 4rem; }
+  section { padding:5rem 2.5rem; }
+  footer { padding:2rem 2.5rem; }
+  .about-grid { grid-template-columns:1fr; gap:2.5rem; }
+  .cs-two-col { grid-template-columns:1fr; }
+  .skills-grid { grid-template-columns:1fr 1fr; }
+  .hero-stats { display:grid; grid-template-columns:1fr 1fr; width:100%; }
+  .h-stat { border-right:none !important; border-bottom:1px solid rgba(255,255,255,0.07); }
+  .h-stat:nth-child(odd) { border-right:1px solid rgba(255,255,255,0.07) !important; }
+  .h-stat:nth-last-child(-n+2) { border-bottom:none; }
+}
+@media (max-width:640px) {
+  .hero h1 { font-size:2.3rem; }
+  .hero-stats { width:100%; flex-direction:column; }
+  .hero-stats .h-stat { border-right:none; border-bottom:1px solid rgba(255,255,255,0.07); padding:0.9rem 1.4rem; width:100%; }
+  .hero-stats .h-stat:last-child { border-bottom:none; }
+  nav { padding:0.5rem 0.7rem 0.5rem 1rem; }
+  nav .nav-sep { display:none; }
+  nav .nav-links { display:none; }
+  nav .nav-links.open { display:flex; flex-direction:column; position:absolute; top:calc(100% + 0.75rem); right:0; background:rgba(6,6,10,0.95); backdrop-filter:blur(28px); -webkit-backdrop-filter:blur(28px); border:1px solid rgba(255,255,255,0.08); border-radius:var(--radius); padding:0.6rem 0.4rem; min-width:160px; box-shadow:0 8px 32px rgba(0,0,0,0.6); gap:0.15rem; }
+  nav .nav-links.open li { display:flex; }
+  nav .nav-links.open a { width:100%; padding:0.6rem 1rem; border-radius:var(--radius-sm); }
+  .nav-toggle { display:flex; }
+  .nav-cta { margin-left:0 !important; border-radius:var(--radius-sm) !important; }
+  .cs-trigger { padding:1.4rem 1.5rem; gap:1rem; }
+  .cs-num { font-size:2.6rem; }
+  .cs-body-inner { padding:0 1.4rem 1.6rem; }
+  .cs-mini-metrics { gap:1.2rem; }
+  .flow { gap:0.35rem; padding:1rem; }
+  .flow-step { white-space:normal; font-size:0.72rem; padding:0.35rem 0.6rem; }
+  .flow-arrow { font-size:0.75rem; }
+  .video-wrap { max-height:360px !important; }
+  .icp-videos { flex-direction:column !important; align-items:center !important; }
+  .icp-videos > div { flex:none !important; width:100% !important; max-width:270px; }
+  .ioc-pay-video { width:100% !important; max-width:270px !important; }
+  .impact-grid { grid-template-columns:1fr 1fr; }
+  .hero-badge { font-size:0.62rem; letter-spacing:0.06em; }
+  .skills-grid { grid-template-columns:1fr; }
+  footer { flex-direction:column; text-align:center; }
+  .contact-actions { flex-direction:column; align-items:center; }
+  .contact-meta { flex-direction:column; gap:0.8rem; }
+}
+
+/* === WOW FACTOR ENHANCEMENTS === */
+
+/* --- Typed cursor --- */
+.typed-cursor { display:inline-block; width:3px; height:0.85em; background:var(--accent); margin-left:4px; vertical-align:baseline; animation:blink-cursor 0.75s step-end infinite; border-radius:2px; }
+@keyframes blink-cursor { 0%,100%{opacity:1;} 50%{opacity:0;} }
+
+/* --- Hero staggered cascade (override uniform delays) --- */
+.hero .hero-badge { opacity:0; transform:translateY(20px) scale(0.97); animation:heroCascade 0.7s cubic-bezier(.22,1,.36,1) 0.2s forwards; }
+.hero h1 { opacity:0; transform:translateY(20px); animation:heroCascade 0.8s cubic-bezier(.22,1,.36,1) 0.5s forwards; }
+.hero .hero-sub { opacity:0; transform:translateY(20px); animation:heroCascade 0.8s cubic-bezier(.22,1,.36,1) 1.8s forwards; }
+.hero .hero-stats { opacity:0; transform:translateY(20px); animation:heroCascade 0.8s cubic-bezier(.22,1,.36,1) 2.2s forwards; }
+.hero .hero-actions { opacity:0; transform:translateY(20px); animation:heroCascade 0.8s cubic-bezier(.22,1,.36,1) 2.6s forwards; }
+@keyframes heroCascade { to { opacity:1; transform:none; } }
+
+/* Remove reveal classes from hero elements (JS will handle) */
+.hero .reveal { opacity:0; transform:translateY(20px); transition:none; }
+.hero .reveal.visible { animation:heroCascade 0.7s cubic-bezier(.22,1,.36,1) forwards; }
+
+/* --- Varied scroll reveals --- */
+.reveal-scale { opacity:0; transform:scale(0.95); transition:opacity 0.9s cubic-bezier(.22,1,.36,1), transform 0.9s cubic-bezier(.22,1,.36,1); }
+.reveal-scale.visible { opacity:1; transform:none; }
+
+.reveal-slide { opacity:0; transform:translateX(-30px); transition:opacity 0.9s cubic-bezier(.22,1,.36,1), transform 0.9s cubic-bezier(.22,1,.36,1); }
+.reveal-slide.visible { opacity:1; transform:none; }
+
+/* Override base reveal to use longer, smoother curves */
+.reveal { transition:opacity 0.9s cubic-bezier(.16,1,.3,1), transform 0.9s cubic-bezier(.16,1,.3,1); }
+
+/* Stagger children within groups */
+.stagger-group > * { transition-delay:calc(var(--stagger-i, 0) * 80ms); }
+
+/* --- Card mouse glow + tilt --- */
+.cs-card, .skill-card {
+  --mouse-x:50%; --mouse-y:50%;
+  position:relative;
+}
+.skill-card { overflow:hidden; }
+.cs-card::after, .skill-card::after {
+  content:''; position:absolute; inset:0; pointer-events:none; border-radius:inherit;
+  background:radial-gradient(600px circle at var(--mouse-x) var(--mouse-y), rgba(244,121,32,0.06), transparent 40%);
+  opacity:0; transition:opacity 0.3s;
+}
+.cs-card:hover::after, .skill-card:hover::after { opacity:1; }
+
+/* Tilt perspective wrapper */
+.tilt-card { transition:transform 0.2s ease-out; transform-style:preserve-3d; }
+
+/* --- Animated border gradient on hover --- */
+.cs-card { background:rgba(255,255,255,0.018); position:relative; }
+.cs-card .cs-border-glow {
+  position:absolute; inset:-1px; border-radius:inherit; padding:1px; pointer-events:none;
+  background:conic-gradient(from var(--border-angle, 0deg), transparent, rgba(244,121,32,0.4), transparent, rgba(244,121,32,0.2), transparent);
+  -webkit-mask:linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite:xor; mask-composite:exclude;
+  opacity:0; transition:opacity 0.4s;
+}
+.cs-card:hover .cs-border-glow, .cs-card.open .cs-border-glow { opacity:1; }
+@keyframes rotateBorder { to { --border-angle:360deg; } }
+@property --border-angle { syntax:'<angle>'; initial-value:0deg; inherits:false; }
+
+/* --- Gradient section dividers --- */
+.section-gradient-divider {
+  height:1px; border:none; margin:0;
+  background:linear-gradient(90deg, transparent, rgba(255,255,255,0.08) 20%, rgba(244,121,32,0.15) 50%, rgba(255,255,255,0.08) 80%, transparent);
+}
+
+/* --- Button micro-interactions --- */
+.btn:active { transform:scale(0.97) !important; transition-duration:0.1s !important; }
+.btn { position:relative; overflow:hidden; }
+
+/* --- Nav animated underline --- */
+.nav-links a:not(.nav-cta) { position:relative; }
+.nav-links a:not(.nav-cta)::after {
+  content:''; position:absolute; bottom:4px; left:50%; width:0; height:1.5px;
+  background:var(--accent); border-radius:1px;
+  transition:width 0.3s cubic-bezier(.22,1,.36,1), left 0.3s cubic-bezier(.22,1,.36,1);
+}
+.nav-links a:not(.nav-cta):hover::after, .nav-links a:not(.nav-cta).active::after {
+  width:60%; left:20%;
+}
+
+/* --- Chevron bounce on card hover --- */
+.cs-card:hover .cs-chevron { animation:chevronBounce 1.2s ease-in-out infinite; }
+.cs-card.open:hover .cs-chevron { animation:none; }
+@keyframes chevronBounce { 0%,100%{transform:translateY(0);} 40%{transform:translateY(3px);} 70%{transform:translateY(-1px);} }
+
+/* --- Tag glow pulse when card opens --- */
+.cs-card.open .cs-tag:not(.cs-tag-neutral) {
+  animation:tagGlow 2s ease-in-out infinite alternate;
+}
+@keyframes tagGlow {
+  0% { box-shadow:0 0 0 rgba(244,121,32,0); }
+  100% { box-shadow:0 0 12px rgba(244,121,32,0.2); }
+}
+
+/* --- Progress bar glow --- */
+#progress-bar {
+  box-shadow:0 0 12px rgba(244,121,32,0.4), 0 0 4px rgba(244,121,32,0.6);
+  height:3px;
+}
+
+/* --- Stats count-up scale pulse --- */
+@keyframes statPulse { 0%{transform:scale(1);} 50%{transform:scale(1.08);} 100%{transform:scale(1);} }
+.h-stat-num.counted { animation:statPulse 0.4s cubic-bezier(.22,1,.36,1); }
+
+/* --- Mobile: disable heavy effects --- */
+@media (hover:none) {
+  .cs-card::after, .skill-card::after { display:none; }
+  .cs-card .cs-border-glow { display:none; }
+  .cs-card:hover .cs-chevron { animation:none; }
+  .tilt-card { transform:none !important; }
+}
+@media (prefers-reduced-motion:reduce) {
+  *, *::before, *::after { animation-duration:0.01ms !important; transition-duration:0.01ms !important; }
+}
+</style>
+</head>
+<body>
+
+<div id="progress-bar"></div>
+
+<!-- ============================================================ NAV -->
+<nav id="main-nav">
+  <div class="nav-logo">Rohan<span>.</span></div>
+  <div class="nav-sep"></div>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact" class="nav-cta">Get in Touch</a></li>
+  </ul>
+  <button class="nav-toggle" id="nav-toggle" aria-label="Menu"><span></span></button>
+</nav>
+
+<!-- ============================================================ HERO -->
+<section class="hero" id="home">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <div class="hero-badge">
+    <span class="badge-dot"></span>
+    Senior IS Officer &middot; IndianOil Corporation &middot; Fortune 500
+  </div>
+
+  <h1>
+    <span class="line">I build products that</span>
+    <span class="line grad" id="typed-line"></span>
+  </h1>
+
+  <p class="hero-sub">
+    Shipping <strong>loyalty, payments &amp; partner platforms</strong> for 10 Crore+ users at IndianOil.
+    Equal parts product thinker and hands-on builder &mdash; I write PRDs and then the code to back them up.
+  </p>
+
+  <div class="hero-stats">
+    <div class="h-stat">
+      <span class="h-stat-num" data-count="10" data-suffix="Cr+">0</span>
+      <span class="h-stat-label">Users Served</span>
+    </div>
+    <div class="h-stat">
+      <span class="h-stat-num" data-count="18" data-suffix="&times;">0</span>
+      <span class="h-stat-label">Onboarding Growth</span>
+    </div>
+    <div class="h-stat">
+      <span class="h-stat-num" data-prefix="&#8377;" data-count="110" data-suffix="Cr+">0</span>
+      <span class="h-stat-label">Liability Reduced</span>
+    </div>
+    <div class="h-stat">
+      <span class="h-stat-num" data-count="15" data-suffix="+">0</span>
+      <span class="h-stat-label">Partner Integrations</span>
+    </div>
+  </div>
+
+  <div class="hero-actions">
+    <a href="#work" class="btn btn-primary">View Case Studies &darr;</a>
+    <a href="mailto:bawarohan1999@gmail.com" class="btn btn-ghost">Get in Touch</a>
+  </div>
+</section>
+
+<div class="section-gradient-divider"></div>
+
+<!-- ============================================================ ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <div class="section-kicker reveal">About</div>
+    <h2 class="section-title reveal reveal-delay-1">The person behind the PM</h2>
+    <div class="about-grid">
+      <div class="about-story reveal reveal-delay-2">
+        <p>I&rsquo;m a <strong>Product Manager at IndianOil Corporation</strong> &mdash; India&rsquo;s largest company by revenue (Fortune 500) &mdash; where I own the end-to-end lifecycle of loyalty, digital payments, and partner integration platforms serving over <strong>100 million users</strong>.</p>
+        <p>My path here was intentional: after graduating from <strong>Thapar University with a Silver Medal</strong> (9.13 CGPA) and a stint at Samsung, I joined IOCL to work on something that matters at scale. I wanted to see what &ldquo;10Cr users&rdquo; actually looks like when something breaks &mdash; and how to make sure it doesn&rsquo;t.</p>
+        <p>What makes me different: I&rsquo;m <strong>technical enough to write the API spec, and curious enough to sit at the fuel station</strong> until I understand why users won&rsquo;t share their phone number. Both matter.</p>
+        <p>I&rsquo;m targeting <strong>PM roles at top product companies</strong>, where I want to work on platforms that shape how a billion people create and collaborate.</p>
+      </div>
+      <div class="about-right">
+        <div class="timeline reveal reveal-delay-3">
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-content">
+              <div class="tl-year">2021 &mdash; Present</div>
+              <div class="tl-role">Senior IS Officer</div>
+              <div class="tl-company">IndianOil Corporation Ltd &middot; Fortune 500</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot dim"></div>
+            <div class="tl-content">
+              <div class="tl-year dim">2021</div>
+              <div class="tl-role">Software Engineer Intern</div>
+              <div class="tl-company">Samsung Research Institute, Bangalore</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot dim"></div>
+            <div class="tl-content">
+              <div class="tl-year dim">2017 &mdash; 2021</div>
+              <div class="tl-role">B.E. Computer Science &middot; Silver Medalist</div>
+              <div class="tl-company">Thapar Institute &middot; 9.13 CGPA</div>
+            </div>
+          </div>
+        </div>
+        <div class="interests reveal reveal-delay-4">
+          <div class="interests-title">Outside of work</div>
+          <div class="interest-item">
+            <div class="int-icon">&#9917;</div>
+            <div>
+              <div class="int-name">Left-back Defender</div>
+              <div class="int-desc">I play football, not just watch it. Left-back is the perfect PM role &mdash; you hold the defensive line, read the whole field, and quietly enable everyone else&rsquo;s best work.</div>
+            </div>
+          </div>
+          <div class="interest-item">
+            <div class="int-icon">&#127939;</div>
+            <div>
+              <div class="int-name">Marathon Runner</div>
+              <div class="int-desc">Two 10K runs and counting. Running teaches you what a roadmap really is &mdash; you don&rsquo;t sprint the whole thing. Pace yourself, adapt, keep moving.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-gradient-divider"></div>
+
+<!-- ============================================================ WORK -->
+<section id="work">
+  <div class="section-inner">
+    <div class="work-header">
+      <div class="section-kicker reveal">Case Studies</div>
+      <h2 class="section-title reveal reveal-delay-1">Products I&rsquo;ve shipped</h2>
+      <p class="section-desc reveal reveal-delay-2">Four products built from the ground up &mdash; GenAI payments, sonic loyalty, platform re-architecture, and a partner ecosystem serving 10 Crore+ users.</p>
+    </div>
+
+    <!-- ---- FASTLANE ---- -->
+    <div class="cs-card reveal" data-cs="0">
+      <div class="cs-border-glow"></div>
+      <button class="cs-trigger" onclick="toggleCS(this)">
+        <div class="cs-num">01</div>
+        <div class="cs-head">
+          <div class="cs-tags">
+            <span class="cs-tag">GenAI</span>
+            <span class="cs-tag">0&rarr;1 Build</span>
+            <span class="cs-tag">Payments</span>
+            <span class="cs-tag cs-tag-neutral">Node.js + Express</span>
+          </div>
+          <div class="cs-name">FastLane &mdash; The Velocity Engine</div>
+          <div class="cs-tagline">Eliminating fuel station queues: scan QR &rarr; enter mobile &rarr; OTP &rarr; pay via UPI &rarr; get 4-digit PIN &rarr; fuel up &rarr; drive away. End-to-end in under 60 seconds.</div>
+          <div class="cs-mini-metrics">
+            <div class="mini-metric"><div class="val">&lt;60s</div><div class="lbl">End-to-end</div></div>
+            <div class="mini-metric"><div class="val">Zero</div><div class="lbl">Post-fuel wait</div></div>
+            <div class="mini-metric"><div class="val">0&rarr;1</div><div class="lbl">Full-stack build</div></div>
+            <div class="mini-metric"><div class="val">Live</div><div class="lbl">IOC COCO Dwarka</div></div>
+          </div>
+        </div>
+        <div class="cs-chevron">&#9660;</div>
+      </button>
+      <div class="cs-body">
+        <div class="cs-body-inner">
+
+          <div class="video-wrap">
+            <iframe src="https://www.youtube.com/embed/R_0MfWbl0f8" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          </div>
+
+          <div class="cs-two-col">
+            <div>
+              <div class="cs-block-label">The Problem</div>
+              <div class="cs-block-text">High-traffic IndianOil outlets during peak hours face massive queuing &mdash; long lines, honking cars, frustrated customers driving away. The bottleneck isn&rsquo;t fueling itself; it&rsquo;s the post-fueling payment and POS verification that creates a cascading delay for every car behind.</div>
+            </div>
+            <div>
+              <div class="cs-block-label">The Insight</div>
+              <div class="cs-block-text">Move payment from a blocking post-fueling step to a background pre-fueling step. If a customer pre-pays digitally and gets a 4-digit PIN, the attendant only needs that PIN to verify &mdash; the car drives away the moment fueling ends. No POS interaction, no cash, no wait.</div>
+            </div>
+          </div>
+
+          <div class="flow-label">Live User Flow (IOC COCO Sector 19, Dwarka)</div>
+          <div class="flow">
+            <div class="flow-step">&#128241; Scan QR at outlet</div><div class="flow-arrow">&rarr;</div>
+            <div class="flow-step">&#128242; Enter mobile number</div><div class="flow-arrow">&rarr;</div>
+            <div class="flow-step">&#128272; 4-digit OTP verify</div><div class="flow-arrow">&rarr;</div>
+            <div class="flow-step">&#8377; Select amount</div><div class="flow-arrow">&rarr;</div>
+            <div class="flow-step">&#128179; Pay via UPI / PhonePe / GPay</div><div class="flow-arrow">&rarr;</div>
+            <div class="flow-step">&#9989; Payment Successful</div><div class="flow-arrow">&rarr;</div>
+            <div class="flow-step">&#128275; Fuel Voucher PIN generated</div><div class="flow-arrow">&rarr;</div>
+            <div class="flow-step">&#9981; Fuel up &amp; share PIN</div><div class="flow-arrow">&rarr;</div>
+            <div class="flow-step">&#128663; Drive away</div>
+          </div>
+
+          <div class="cs-two-col">
+            <div>
+              <div class="cs-block-label">My Role</div>
+              <div class="cs-block-text">Owned end-to-end: problem discovery at outlets, full product spec, full-stack build (Node.js + Express backend, HTML/CSS frontend), Razorpay &amp; CCAvenue integration, OTP flow, outlet-level QR deployment. Used GPT, Claude &amp; UX Pilot for rapid prototyping and design iteration.</div>
+            </div>
+            <div>
+              <div class="cs-block-label">Tech Stack</div>
+              <div class="cs-block-text">Node.js + Express backend &middot; HTML/CSS mobile-first frontend &middot; Razorpay &amp; CCAvenue payment APIs &middot; UPI (PhonePe, Google Pay, PayTM, CRED) &middot; OTP verification &middot; QR-based outlet ID &middot; GenAI (GPT, Claude) &middot; UX Pilot</div>
+            </div>
+          </div>
+
+          <div class="impact-grid">
+            <div class="impact-card"><span class="impact-num">0&rarr;1</span><div class="impact-label">Built from scratch</div></div>
+            <div class="impact-card"><span class="impact-num">&lt;60s</span><div class="impact-label">Complete user journey</div></div>
+            <div class="impact-card"><span class="impact-num">Zero</span><div class="impact-label">Post-fuel wait time</div></div>
+            <div class="impact-card"><span class="impact-num">Live</span><div class="impact-label">Deployed at IOCL outlet</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ---- FUELTONE ---- -->
+    <div class="cs-card reveal-scale reveal-delay-1" data-cs="1">
+      <div class="cs-border-glow"></div>
+      <button class="cs-trigger" onclick="toggleCS(this)">
+        <div class="cs-num">02</div>
+        <div class="cs-head">
+          <div class="cs-tags">
+            <span class="cs-tag">Innovation</span>
+            <span class="cs-tag">Sonic UX</span>
+            <span class="cs-tag">Privacy-first</span>
+            <span class="cs-tag cs-tag-neutral">ToneTag</span>
+          </div>
+          <div class="cs-name">FuelTone</div>
+          <div class="cs-tagline">POS completes payment &rarr; plays an unique tone &rarr; IndianOil ONE app listens via geofence &rarr; decodes transaction &rarr; loyalty points credited + e-invoice generated. Zero manual steps, zero data shared.</div>
+          <div class="cs-mini-metrics">
+            <div class="mini-metric"><div class="val">Zero</div><div class="lbl">Manual steps</div></div>
+            <div class="mini-metric"><div class="val">Real-time</div><div class="lbl">Points + e-invoice</div></div>
+            <div class="mini-metric"><div class="val">Live</div><div class="lbl">Physical demo</div></div>
+          </div>
+        </div>
+        <div class="cs-chevron">&#9660;</div>
+      </button>
+      <div class="cs-body">
+        <div class="cs-body-inner">
+
+          <div class="video-wrap">
+            <iframe src="https://www.youtube.com/embed/_UVIrzVarLY" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          </div>
+
+          <div class="cs-two-col">
+            <div>
+              <div class="cs-block-label">The Problem</div>
+              <div class="cs-block-text">Customers refused to share their mobile numbers with pump attendants for XTRAREWARDS loyalty points &mdash; privacy concerns gutted capture rates. Even after building a QR-code workaround, both customer and attendant still needed to take deliberate manual action. The friction remained.</div>
+            </div>
+            <div>
+              <div class="cs-block-label">The Insight</div>
+              <div class="cs-block-text">Make the loyalty handshake happen through sound &mdash; invisible and automatic. The POS plays a unique unique tone post-payment. The IndianOil ONE app, knowing the customer is at a station via geofence, listens in the background, decodes the tone, fetches the transaction and credits points. No human interaction required.</div>
+            </div>
+          </div>
+
+          <div class="flow-label">Silent Loyalty Flow</div>
+          <div class="flow">
+            <div class="flow-step">&#9981; Customer fuels up</div><div class="flow-arrow">&rarr;</div>
+            <div class="flow-step">&#128179; CA enters amount on Paytm POS</div><div class="flow-arrow">&rarr;</div>
+            <div class="flow-step">&#9989; Payment Successful on POS</div><div class="flow-arrow">&rarr;</div>
+            <div class="flow-step">&#128266; POS plays unique tone (ToneTag)</div><div class="flow-arrow">&rarr;</div>
+            <div class="flow-step">&#128241; App FuelTone Listener active (51s window)</div><div class="flow-arrow">&rarr;</div>
+            <div class="flow-step">&#128275; Tone decoded &rarr; transaction fetched</div><div class="flow-arrow">&rarr;</div>
+            <div class="flow-step">&#127873; Points credited + e-Invoice ready</div>
+          </div>
+
+          <div class="cs-two-col">
+            <div>
+              <div class="cs-block-label">My Role</div>
+              <div class="cs-block-text">Conceived from user observation at fuel stations, designed the full end-to-end flow, wrote the product spec, managed POS-side and app-side engineering teams, and designed the geofence logic &amp; manual fallback UX.</div>
+            </div>
+            <div>
+              <div class="cs-block-label">Key Design Decisions</div>
+              <div class="cs-block-text">Auto-listen via geofence (51s outlet proximity window) &middot; Manual fallback if location disabled &middot; Masked phone number on POS &middot; Real-time IOCL Fuelling e-Receipt (PDF) &middot; Instant XR points credit &middot; Zero personal data exposed to attendant</div>
+            </div>
+          </div>
+
+          <div class="impact-grid">
+            <div class="impact-card"><span class="impact-num">Zero</span><div class="impact-label">Manual data sharing</div></div>
+            <div class="impact-card"><span class="impact-num">Real-time</span><div class="impact-label">Points + e-invoice</div></div>
+            <div class="impact-card"><span class="impact-num">Sonic</span><div class="impact-label">ToneTag technology</div></div>
+            <div class="impact-card"><span class="impact-num">Privacy</span><div class="impact-label">First design</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ---- IN-CAR PAYMENT ---- -->
+    <div class="cs-card reveal-slide reveal-delay-2" data-cs="2">
+      <div class="cs-border-glow"></div>
+      <button class="cs-trigger" onclick="toggleCS(this)">
+        <div class="cs-num">03</div>
+        <div class="cs-head">
+          <div class="cs-tags">
+            <span class="cs-tag">UPI Circle</span>
+            <span class="cs-tag">In-Car UX</span>
+            <span class="cs-tag">Contactless</span>
+            <span class="cs-tag cs-tag-neutral">NPCI &middot; GFF</span>
+          </div>
+          <div class="cs-name">In-Car Payment</div>
+          <div class="cs-tagline">Registered car arrives at outlet &rarr; vendor detects vehicle &rarr; attendant selects car on POS &rarr; customer pays via QR on infotainment or UPI Circle &rarr; confirmation on POS. Fully contactless fuel payment without leaving the car.</div>
+          <div class="cs-mini-metrics">
+            <div class="mini-metric"><div class="val">Zero</div><div class="lbl">Phone interaction</div></div>
+            <div class="mini-metric"><div class="val">2 Modes</div><div class="lbl">QR + UPI Circle</div></div>
+            <div class="mini-metric"><div class="val">Live</div><div class="lbl">Demo at GFF</div></div>
+          </div>
+        </div>
+        <div class="cs-chevron">&#9660;</div>
+      </button>
+      <div class="cs-body">
+        <div class="cs-body-inner">
+
+          <div class="icp-videos" style="display:flex;gap:0.5rem;margin:2rem 0;">
+            <div style="flex:1;">
+              <div style="font-size:0.63rem;text-transform:uppercase;letter-spacing:0.14em;color:var(--accent);font-weight:600;margin-bottom:0.5rem;">UPI QR on Infotainment</div>
+              <div class="video-wrap" style="margin:0;aspect-ratio:9/16;max-height:420px;">
+                <iframe src="https://www.youtube.com/embed/82sf06gE8vQ" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+              </div>
+            </div>
+            <div style="flex:1;">
+              <div style="font-size:0.63rem;text-transform:uppercase;letter-spacing:0.14em;color:var(--accent);font-weight:600;margin-bottom:0.5rem;">UPI Circle on Infotainment</div>
+              <div class="video-wrap" style="margin:0;aspect-ratio:9/16;max-height:420px;">
+                <iframe src="https://www.youtube.com/embed/7scNQQhaZEg" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+              </div>
+            </div>
+          </div>
+
+          <div class="cs-two-col">
+            <div>
+              <div class="cs-block-label">The Problem</div>
+              <div class="cs-block-text">Fuel payment still requires the customer to step out, open an app, scan a QR, or hand over cash/card. For connected car owners, this is friction that shouldn&rsquo;t exist &mdash; the car already knows where it is, the POS already knows the amount. Why does the human need to mediate?</div>
+            </div>
+            <div>
+              <div class="cs-block-label">The Insight</div>
+              <div class="cs-block-text">Let the car handle it. When a registered ICP vehicle enters an outlet, the ICP vendor detects it and notifies IOCL. The attendant sees the car on the POS, fuels up, and triggers a payment request routed through IOCL to the vendor &rarr; customer&rsquo;s infotainment system. The customer pays from the dashboard &mdash; via QR scan or NPCI&rsquo;s UPI Circle &mdash; and confirmation flows back to POS instantly.</div>
+            </div>
+          </div>
+
+          <div class="flow-label">In-Car Payment Flow</div>
+          <div class="flow">
+            <div class="flow-step">&#128663; Registered car arrives at RO</div><div class="flow-arrow">&rarr;</div>
+            <div class="flow-step">&#128225; ICP vendor detects vehicle, notifies IOCL</div><div class="flow-arrow">&rarr;</div>
+            <div class="flow-step">&#9981; Customer requests fuel, says &ldquo;ICP&rdquo;</div><div class="flow-arrow">&rarr;</div>
+            <div class="flow-step">&#128179; CA selects ICP on POS &rarr; picks vehicle</div><div class="flow-arrow">&rarr;</div>
+            <div class="flow-step">&#128250; Payment request on infotainment</div><div class="flow-arrow">&rarr;</div>
+            <div class="flow-step">&#8377; Pay via QR or UPI Circle</div><div class="flow-arrow">&rarr;</div>
+            <div class="flow-step">&#9989; Confirmation to POS + infotainment</div><div class="flow-arrow">&rarr;</div>
+            <div class="flow-step">&#128663; Drive away</div>
+          </div>
+
+          <div class="cs-two-col">
+            <div>
+              <div class="cs-block-label">My Role</div>
+              <div class="cs-block-text">Owned the IOCL side of the integration end-to-end: introduced ICP as a new payment mode on POS, designed the vehicle-detection &rarr; payment-request &rarr; confirmation flow with the ICP vendor, coordinated with NPCI for UPI Circle integration (launched at Global Fintech Fest), and managed POS-side and infotainment-side testing.</div>
+            </div>
+            <div>
+              <div class="cs-block-label">Key Design Decisions</div>
+              <div class="cs-block-text">Two payment paths (QR on infotainment vs UPI Circle) for maximum reach &middot; Vehicle detection via ICP vendor on outlet entry &middot; POS shows live list of ICP vehicles at outlet &middot; Payment routed IOCL &rarr; ICP vendor &rarr; NPCI switch &rarr; infotainment &middot; Confirmation pushed to both POS and car dashboard &middot; Zero phone/app dependency</div>
+            </div>
+          </div>
+
+          <div class="impact-grid">
+            <div class="impact-card"><span class="impact-num">Zero</span><div class="impact-label">Phone interaction</div></div>
+            <div class="impact-card"><span class="impact-num">2 Paths</span><div class="impact-label">QR + UPI Circle</div></div>
+            <div class="impact-card"><span class="impact-num">NPCI</span><div class="impact-label">UPI Circle at GFF</div></div>
+            <div class="impact-card"><span class="impact-num">Live</span><div class="impact-label">Demo shipped</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ---- IOC PAY ---- -->
+    <div class="cs-card reveal-scale reveal-delay-3" data-cs="3">
+      <div class="cs-border-glow"></div>
+      <button class="cs-trigger" onclick="toggleCS(this)">
+        <div class="cs-num">04</div>
+        <div class="cs-head">
+          <div class="cs-tags">
+            <span class="cs-tag">Payments</span>
+            <span class="cs-tag">Ecosystem</span>
+            <span class="cs-tag">B2B + B2C</span>
+            <span class="cs-tag cs-tag-neutral">15+ Partners</span>
+          </div>
+          <div class="cs-name">IOC Pay &amp; Partner Ecosystem</div>
+          <div class="cs-tagline">Unified fuel e-voucher platform: Park+, Hyundai Bluelink, Sheeva, CCAvenue, GYFTR brand vouchers, XTRABAZAAR, B2B bulk issuance, In-Car Payment (ToneTag + TATA) &mdash; &#8377;30L+ daily voucher purchases.</div>
+          <div class="cs-mini-metrics">
+            <div class="mini-metric"><div class="val">&#8377;30L+</div><div class="lbl">Daily purchases</div></div>
+            <div class="mini-metric"><div class="val">15+</div><div class="lbl">Partner integrations</div></div>
+            <div class="mini-metric"><div class="val">Zero</div><div class="lbl">Revenue leakage</div></div>
+          </div>
+        </div>
+        <div class="cs-chevron">&#9660;</div>
+      </button>
+      <div class="cs-body">
+        <div class="cs-body-inner">
+
+          <div style="display:flex;justify-content:center;margin:2rem 0;">
+            <div class="video-wrap ioc-pay-video" style="aspect-ratio:9/16;max-height:480px;width:270px;margin:0;">
+              <iframe src="https://www.youtube.com/embed/5AxdhUlwayk" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+          </div>
+
+          <div class="cs-two-col">
+            <div>
+              <div class="cs-block-label">The Problem</div>
+              <div class="cs-block-text">IndianOil lacked a unified digital payment channel. Fuel e-vouchers, partner integrations, and loyalty redemptions were fragmented. Enterprise customers &mdash; gifting platforms, banking portals, auto brands &mdash; had no scalable path to issue fuel vouchers in bulk. IOC Pay voucher lifecycle (create, process, expire, refund) was manual and error-prone.</div>
+            </div>
+            <div>
+              <div class="cs-block-label">The Solution</div>
+              <div class="cs-block-text">Launched IOC Pay as a single e-voucher ecosystem: B2C voucher creation from the app (UPI or loyalty points), Park+ &amp; Hyundai Bluelink integrations, B2B bulk issuance via GYFTR on major gifting and banking portals (Holi Bonanza, Amazon Prime, PVR, MakeMyTrip), XTRABAZAAR grocery integration, and In-Car Payment with ToneTag + TATA.</div>
+            </div>
+          </div>
+
+          <div class="cs-two-col">
+            <div>
+              <div class="cs-block-label">My Role</div>
+              <div class="cs-block-text">Owned product end-to-end: partner negotiations, API contract design, voucher lifecycle management (create &rarr; process &rarr; expire &rarr; refund), reconciliation framework, UAT, GTM rollout, and post-launch analytics. Drove cross-functional alignment across engineering, finance, legal, and 15+ external partners.</div>
+            </div>
+            <div>
+              <div class="cs-block-label">Partner Ecosystem</div>
+              <div class="cs-block-text">Park+ &middot; Hyundai Bluelink &middot; Sheeva &middot; CCAvenue &middot; GYFTR (Jockey, PVR, Fastrack, Amazon Prime, Pizza Hut, Bata, MakeMyTrip, Apollo) &middot; XTRABAZAAR &middot; GPay &middot; ONDC &middot; TWID &middot; ToneTag &middot; TATA &middot; Kotak Bank &middot; Each with custom API contracts &amp; reconciliation logic</div>
+            </div>
+          </div>
+
+          <div class="impact-grid">
+            <div class="impact-card"><span class="impact-num">&#8377;30L+</span><div class="impact-label">Daily voucher purchases</div></div>
+            <div class="impact-card"><span class="impact-num">15+</span><div class="impact-label">Partner integrations</div></div>
+            <div class="impact-card"><span class="impact-num">Zero</span><div class="impact-label">Revenue leakage</div></div>
+            <div class="impact-card"><span class="impact-num">In-Car</span><div class="impact-label">Payment shipped</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="section-gradient-divider"></div>
+
+<!-- ============================================================ SKILLS -->
+<section id="skills">
+  <div class="section-inner">
+    <div class="section-kicker reveal">Capabilities</div>
+    <h2 class="section-title reveal reveal-delay-1">What I bring to the table</h2>
+    <div class="skills-grid stagger-group">
+
+      <div class="skill-card reveal-scale">
+        <div class="skill-card-icon">&#127919;</div>
+        <div class="skill-card-title">Product Management</div>
+        <div class="skill-tags">
+          <span class="skill-tag hi">Discovery &amp; Framing</span>
+          <span class="skill-tag hi">PRD Writing</span>
+          <span class="skill-tag hi">Roadmapping</span>
+          <span class="skill-tag">OKR Alignment</span>
+          <span class="skill-tag">UAT Governance</span>
+          <span class="skill-tag">GTM Strategy</span>
+          <span class="skill-tag">Cross-functional Leadership</span>
+          <span class="skill-tag">Partner Negotiations</span>
+        </div>
+      </div>
+
+      <div class="skill-card reveal-scale">
+        <div class="skill-card-icon">&#9881;&#65039;</div>
+        <div class="skill-card-title">Technical Depth</div>
+        <div class="skill-tags">
+          <span class="skill-tag hi">Node.js / Express</span>
+          <span class="skill-tag hi">Node.js</span>
+          <span class="skill-tag hi">API Design</span>
+          <span class="skill-tag">System Architecture</span>
+          <span class="skill-tag">SQL</span>
+          <span class="skill-tag">Payment Gateway APIs</span>
+          <span class="skill-tag">Zero-downtime migrations</span>
+          <span class="skill-tag">Geofencing</span>
+        </div>
+      </div>
+
+      <div class="skill-card reveal-scale">
+        <div class="skill-card-icon">&#129302;</div>
+        <div class="skill-card-title">AI &amp; Modern Tooling</div>
+        <div class="skill-tags">
+          <span class="skill-tag hi">GPT / Claude</span>
+          <span class="skill-tag hi">Agentic Workflows</span>
+          <span class="skill-tag hi">UX Pilot</span>
+          <span class="skill-tag">Prompt Engineering</span>
+          <span class="skill-tag">Figma</span>
+          <span class="skill-tag">GenAI prototyping</span>
+          <span class="skill-tag">Razorpay / CCAvenue</span>
+        </div>
+      </div>
+
+      <div class="skill-card reveal-scale">
+        <div class="skill-card-icon">&#127970;</div>
+        <div class="skill-card-title">Domain Expertise</div>
+        <div class="skill-tags">
+          <span class="skill-tag hi">Loyalty Platforms</span>
+          <span class="skill-tag hi">Digital Payments</span>
+          <span class="skill-tag">Partner API ecosystems</span>
+          <span class="skill-tag">CRM (Siebel)</span>
+          <span class="skill-tag">SAP integration</span>
+          <span class="skill-tag">Voucher ecosystems</span>
+          <span class="skill-tag">B2B + B2C design</span>
+        </div>
+      </div>
+
+      <div class="skill-card reveal-scale">
+        <div class="skill-card-icon">&#128640;</div>
+        <div class="skill-card-title">Execution &amp; Process</div>
+        <div class="skill-tags">
+          <span class="skill-tag hi">Zero-defect rollouts</span>
+          <span class="skill-tag">Agile / Scrum</span>
+          <span class="skill-tag">API contract design</span>
+          <span class="skill-tag">Reconciliation frameworks</span>
+          <span class="skill-tag">Release governance</span>
+          <span class="skill-tag">Telemetry &amp; analytics</span>
+        </div>
+      </div>
+
+      <div class="skill-card reveal-scale">
+        <div class="skill-card-icon">&#127891;</div>
+        <div class="skill-card-title">Education &amp; Aspirations</div>
+        <div class="skill-tags">
+          <span class="skill-tag hi">Thapar Univ &middot; Silver Medal</span>
+          <span class="skill-tag hi">9.13 CGPA</span>
+          <span class="skill-tag">GMAT prep for ISB/IIM</span>
+          <span class="skill-tag">Targeting Top Product Companies</span>
+          <span class="skill-tag">Fortune 500 experience</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="section-gradient-divider"></div>
+
+<!-- ============================================================ CONTACT -->
+<section id="contact">
+  <div class="contact-orb"></div>
+  <div class="contact-inner">
+    <div class="section-kicker reveal">Get in Touch</div>
+    <h2 class="section-title reveal reveal-delay-1">Let&rsquo;s talk product.</h2>
+    <p class="contact-tagline reveal reveal-delay-2">Currently at IndianOil. Actively exploring PM roles at top product companies. If you&rsquo;re working on a platform that matters at scale, I&rsquo;d love to connect.</p>
+    <div class="contact-actions reveal reveal-delay-3">
+      <a href="mailto:bawarohan1999@gmail.com" class="btn btn-primary">bawarohan1999@gmail.com</a>
+      <a href="https://www.linkedin.com/in/rohan-bawa-6a571416b/" target="_blank" rel="noopener" class="btn btn-ghost">LinkedIn &rarr;</a>
+    </div>
+    <div class="contact-meta reveal reveal-delay-4">
+      <span>&#128205; Gurgaon, India</span>
+      <span>&#127891; Thapar University &middot; Silver Medalist</span>
+      <span>&#127970; IndianOil Corporation &middot; Fortune 500</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ FOOTER -->
+<footer>
+  <p>&copy; 2026 Rohan Bawa. Built with care.</p>
+  <div class="footer-links">
+    <a href="mailto:bawarohan1999@gmail.com">Email</a>
+    <a href="https://www.linkedin.com/in/rohan-bawa-6a571416b/" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="#home">Back to top &uarr;</a>
+  </div>
+</footer>
+
+<!-- ============================================================ SCRIPTS -->
+<script>
+// === PROGRESS BAR ===
+const bar = document.getElementById('progress-bar');
+
+// === NAV SCROLL ===
+const nav = document.getElementById('main-nav');
+
+// Unified scroll handler (single rAF loop)
+let ticking = false;
+window.addEventListener('scroll', () => {
+  if (!ticking) {
+    requestAnimationFrame(() => {
+      const scrollY = window.scrollY;
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      bar.style.width = (scrollY / maxScroll * 100) + '%';
+      nav.classList.toggle('scrolled', scrollY > 30);
+      // Orb parallax on scroll
+      const scrollFactor = scrollY * 0.15;
+      orb1.style.transform = `translate(${scrollFactor * -0.3}px, ${scrollFactor * 0.5}px)`;
+      orb2.style.transform = `translate(${scrollFactor * 0.2}px, ${scrollFactor * -0.3}px)`;
+      orb3.style.transform = `translate(${scrollFactor * -0.15}px, ${scrollFactor * 0.25}px)`;
+      ticking = false;
+    });
+    ticking = true;
+  }
+}, { passive: true });
+
+// === REVEAL ON SCROLL (all 3 types) ===
+const revealObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); revealObs.unobserve(e.target); } });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+document.querySelectorAll('.reveal, .reveal-scale, .reveal-slide').forEach(el => revealObs.observe(el));
+
+// Stagger group observer — assigns --stagger-i to children
+document.querySelectorAll('.stagger-group').forEach(group => {
+  const children = Array.from(group.children).filter(c => c.classList.contains('reveal') || c.classList.contains('reveal-scale') || c.classList.contains('reveal-slide'));
+  children.forEach((child, i) => child.style.setProperty('--stagger-i', i));
+});
+
+// === TYPED HEADLINE ===
+(function typeHeadline() {
+  const el = document.getElementById('typed-line');
+  if (!el) return;
+  const text = "work at India's scale.";
+  let i = 0;
+  const cursor = document.createElement('span');
+  cursor.className = 'typed-cursor';
+  el.appendChild(cursor);
+  function type() {
+    if (i < text.length) {
+      el.insertBefore(document.createTextNode(text[i]), cursor);
+      i++;
+      setTimeout(type, 55 + Math.random() * 30);
+    } else {
+      // Remove cursor after a pause
+      setTimeout(() => { cursor.style.animation = 'none'; cursor.style.opacity = '0'; cursor.style.transition = 'opacity 0.5s'; }, 2500);
+    }
+  }
+  // Start after hero h1 line 1 animates in
+  setTimeout(type, 900);
+})();
+
+// === ANIMATED COUNTERS (slower, dramatic easing + pulse) ===
+function animateCounter(el) {
+  const target = parseInt(el.dataset.count);
+  const prefix = el.dataset.prefix || '';
+  const suffix = el.dataset.suffix || '';
+  const duration = 2000;
+  const start = performance.now();
+  const update = (now) => {
+    const p = Math.min((now - start) / duration, 1);
+    // Dramatic ease-out-expo
+    const ease = p === 1 ? 1 : 1 - Math.pow(2, -10 * p);
+    el.textContent = prefix + Math.round(ease * target) + suffix;
+    if (p < 1) {
+      requestAnimationFrame(update);
+    } else {
+      el.classList.add('counted');
+    }
+  };
+  requestAnimationFrame(update);
+}
+const statObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { animateCounter(e.target); statObs.unobserve(e.target); } });
+}, { threshold: 0.5 });
+document.querySelectorAll('[data-count]').forEach(el => statObs.observe(el));
+
+// === CASE STUDY ACCORDION ===
+function toggleCS(btn) {
+  const card = btn.closest('.cs-card');
+  const body = card.querySelector('.cs-body');
+  const isOpen = card.classList.contains('open');
+  document.querySelectorAll('.cs-card.open').forEach(c => {
+    c.classList.remove('open');
+    c.querySelector('.cs-body').style.maxHeight = '0';
+  });
+  if (!isOpen) {
+    card.classList.add('open');
+    body.style.maxHeight = body.scrollHeight + 'px';
+    setTimeout(() => { card.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }, 100);
+  }
+}
+window.addEventListener('resize', () => {
+  document.querySelectorAll('.cs-card.open .cs-body').forEach(b => { b.style.maxHeight = b.scrollHeight + 'px'; });
+});
+
+// === MOBILE NAV TOGGLE ===
+const navToggle = document.getElementById('nav-toggle');
+const navLinksEl = document.getElementById('nav-links');
+navToggle.addEventListener('click', () => {
+  navToggle.classList.toggle('active');
+  navLinksEl.classList.toggle('open');
+});
+navLinksEl.querySelectorAll('a').forEach(a => {
+  a.addEventListener('click', () => {
+    navToggle.classList.remove('active');
+    navLinksEl.classList.remove('open');
+  });
+});
+
+// === ACTIVE NAV HIGHLIGHT ===
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav-links a[href^="#"]');
+sections.forEach(s => new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const id = e.target.id;
+      navLinks.forEach(a => { a.classList.toggle('active', a.getAttribute('href') === '#' + id); });
+    }
+  });
+}, { threshold: 0.4 }).observe(s));
+
+// === ORB PARALLAX (mouse + scroll) ===
+const orb1 = document.querySelector('.orb-1');
+const orb2 = document.querySelector('.orb-2');
+const orb3 = document.querySelector('.orb-3');
+const hero = document.querySelector('.hero');
+
+// Mouse parallax (desktop only)
+if (window.matchMedia('(hover:hover)').matches) {
+  hero.addEventListener('mousemove', (e) => {
+    const rect = hero.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width - 0.5;
+    const y = (e.clientY - rect.top) / rect.height - 0.5;
+    const scrollFactor = window.scrollY * 0.15;
+    orb1.style.transform = `translate(${x * -25 + scrollFactor * -0.3}px, ${y * -20 + scrollFactor * 0.5}px)`;
+    orb2.style.transform = `translate(${x * 18 + scrollFactor * 0.2}px, ${y * 15 + scrollFactor * -0.3}px)`;
+    orb3.style.transform = `translate(${x * -12 + scrollFactor * -0.15}px, ${y * 10 + scrollFactor * 0.25}px)`;
+  });
+}
+
+// === CARD GLOW + TILT (desktop only) ===
+if (window.matchMedia('(hover:hover)').matches) {
+  document.querySelectorAll('.cs-card, .skill-card').forEach(card => {
+    card.addEventListener('mousemove', (e) => {
+      const rect = card.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      card.style.setProperty('--mouse-x', x + 'px');
+      card.style.setProperty('--mouse-y', y + 'px');
+      // Subtle tilt
+      const cx = rect.width / 2;
+      const cy = rect.height / 2;
+      const tiltX = ((y - cy) / cy) * -1.5;
+      const tiltY = ((x - cx) / cx) * 1.5;
+      card.style.transform = `perspective(800px) rotateX(${tiltX}deg) rotateY(${tiltY}deg) translateY(-3px)`;
+    });
+    card.addEventListener('mouseleave', () => {
+      card.style.transform = '';
+    });
+  });
+
+  // Animated border rotation
+  document.querySelectorAll('.cs-border-glow').forEach(glow => {
+    glow.style.animation = 'rotateBorder 4s linear infinite';
+  });
+}
+</script>
+</body>
+</html>
