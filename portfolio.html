@@ -194,8 +194,8 @@ section { padding:6rem 5rem; position:relative; }
 .mini-metric .val { font-family:var(--font-d); font-size:1.15rem; font-weight:800; color:var(--text); line-height:1; }
 .mini-metric .lbl { font-size:0.62rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--text-dimmer); margin-top:0.15rem; }
 
-.cs-chevron { flex-shrink:0; width:30px; height:30px; border-radius:50%; border:1px solid rgba(255,255,255,0.10); display:flex; align-items:center; justify-content:center; transition:transform 0.38s cubic-bezier(.22,1,.36,1), border-color 0.3s, background 0.3s; margin-top:6px; font-size:0.7rem; color:var(--text-dim); }
-.cs-card.open .cs-chevron { transform:rotate(180deg); border-color:var(--accent); background:rgba(244,121,32,0.1); color:var(--accent); }
+.cs-chevron { flex-shrink:0; width:30px; height:30px; border-radius:50%; border:1px solid rgba(255,255,255,0.10); display:flex; align-items:center; justify-content:center; transition:transform 0.38s cubic-bezier(.22,1,.36,1), border-color 0.3s, background 0.3s; margin-top:6px; font-size:1.1rem; font-weight:300; color:var(--text-dim); line-height:1; }
+.cs-card.open .cs-chevron { transform:rotate(45deg); border-color:var(--accent); background:rgba(244,121,32,0.1); color:var(--accent); }
 
 .cs-body { max-height:0; overflow:hidden; transition:max-height 0.65s cubic-bezier(.22,1,.36,1); }
 .cs-body-inner { border-top:1px solid rgba(255,255,255,0.06); padding:0 2.4rem 2.4rem; }
@@ -575,7 +575,7 @@ footer p { color:var(--text-dimmer); font-size:0.78rem; }
             <div class="mini-metric"><div class="val">Live</div><div class="lbl">IOC COCO Dwarka</div></div>
           </div>
         </div>
-        <div class="cs-chevron">&#9660;</div>
+        <div class="cs-chevron">+</div>
       </button>
       <div class="cs-body">
         <div class="cs-body-inner">
@@ -649,7 +649,7 @@ footer p { color:var(--text-dimmer); font-size:0.78rem; }
             <div class="mini-metric"><div class="val">Live</div><div class="lbl">Physical demo</div></div>
           </div>
         </div>
-        <div class="cs-chevron">&#9660;</div>
+        <div class="cs-chevron">+</div>
       </button>
       <div class="cs-body">
         <div class="cs-body-inner">
@@ -721,7 +721,7 @@ footer p { color:var(--text-dimmer); font-size:0.78rem; }
             <div class="mini-metric"><div class="val">Live</div><div class="lbl">Demo at GFF</div></div>
           </div>
         </div>
-        <div class="cs-chevron">&#9660;</div>
+        <div class="cs-chevron">+</div>
       </button>
       <div class="cs-body">
         <div class="cs-body-inner">
@@ -805,7 +805,7 @@ footer p { color:var(--text-dimmer); font-size:0.78rem; }
             <div class="mini-metric"><div class="val">Zero</div><div class="lbl">Revenue leakage</div></div>
           </div>
         </div>
-        <div class="cs-chevron">&#9660;</div>
+        <div class="cs-chevron">+</div>
       </button>
       <div class="cs-body">
         <div class="cs-body-inner">
