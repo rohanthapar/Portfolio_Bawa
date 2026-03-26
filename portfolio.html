@@ -848,6 +848,73 @@ footer p { color:var(--text-dimmer); font-size:0.78rem; }
       </div>
     </div>
 
+    <div class="cs-card reveal-scale reveal-delay-4" data-cs="4">
+      <div class="cs-border-glow"></div>
+      <button class="cs-trigger" onclick="toggleCS(this)">
+        <div class="cs-num">05</div>
+        <div class="cs-head">
+          <div class="cs-tags">
+            <span class="cs-tag">Developer Tool</span>
+            <span class="cs-tag">0&rarr;1 Build</span>
+            <span class="cs-tag">Code Generation</span>
+            <span class="cs-tag cs-tag-neutral">Enterprise Integration</span>
+          </div>
+          <div class="cs-name">OSB Service Generator</div>
+          <div class="cs-tagline">A web app that auto-generates Oracle Service Bus project files &mdash; replacing hours of manual XML configuration in JDeveloper with a structured form and one-click export.</div>
+          <div class="cs-mini-metrics">
+            <div class="mini-metric"><div class="val">~5 min</div><div class="lbl">vs 2-4 hrs manual</div></div>
+            <div class="mini-metric"><div class="val">10-15</div><div class="lbl">Files per service</div></div>
+            <div class="mini-metric"><div class="val">Zero</div><div class="lbl">Namespace errors</div></div>
+          </div>
+        </div>
+        <div class="cs-chevron">+</div>
+      </button>
+      <div class="cs-body">
+        <div class="cs-body-inner">
+
+          <div class="cs-two-col">
+            <div>
+              <div class="cs-block-label">The Problem</div>
+              <div class="cs-block-text">Every new integration service at IOCL requires creating 10-15 XML config files (Schema, WSDL, WADL, Pipeline, ProxyService, XQuery transformations, BusinessService) by hand in JDeveloper. Each file has rigid namespace rules, cross-references, and boilerplate. A single typo breaks the entire import. Building one service takes 2&ndash;4 hours of tedious copy-paste-edit work.</div>
+            </div>
+            <div>
+              <div class="cs-block-label">The Solution</div>
+              <div class="cs-block-text">A React-based webapp where the developer fills a structured form (service name, fields, ODS/Siebel routing, field mappings) and the app generates all XML config files client-side &mdash; ready to download as a JAR and import directly into JDeveloper. Supports ODS &amp; Siebel routing, multi-operation pipelines, DMZ layer generation with encryption and channel-aware routing, existing project import, and environment switching (UAT/PRD/SIT/DEV).</div>
+            </div>
+          </div>
+
+          <div class="cs-two-col">
+            <div>
+              <div class="cs-block-label">My Role</div>
+              <div class="cs-block-text">Sole designer and developer. Reverse-engineered the file format from a real OSB project export. Built the entire generator including XSD/WSDL/Pipeline XML templating, XQuery transformation generation, JAR parsing with JSZip, and the DMZ layer pipeline with SSF/Mobility/B2B channel branching.</div>
+            </div>
+            <div>
+              <div class="cs-block-label">Tech Stack</div>
+              <div class="cs-block-text">React (Vite) &middot; JSZip for JAR parsing &amp; export &middot; Client-side only (no backend) &middot; GitHub Pages via GitHub Actions &middot; Dark theme UI (slate/cyan palette, JetBrains Mono)</div>
+            </div>
+          </div>
+
+          <div class="cs-two-col">
+            <div>
+              <div class="cs-block-label">Key Capabilities</div>
+              <div class="cs-block-text">3 scenarios: new project, existing project + new service, existing service + new operation. DMZ layer with 3 channels (Mobility, B2B, SSF) including encryption/decryption, bearer token validation, and channel-aware routing. One-click environment switching across all endpoint URLs.</div>
+            </div>
+            <div>
+              <div class="cs-block-label">Links</div>
+              <div class="cs-block-text"><a href="https://rohanthapar.github.io/OSB_DEVELOPER/" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:underline;">Live Demo &rarr;</a><br><a href="https://github.com/rohanthapar/OSB_DEVELOPER" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:underline;">GitHub Repo &rarr;</a></div>
+            </div>
+          </div>
+
+          <div class="impact-grid">
+            <div class="impact-card"><span class="impact-num">~5 min</span><div class="impact-label">Per service (was 2-4 hrs)</div></div>
+            <div class="impact-card"><span class="impact-num">10-15</span><div class="impact-label">Files generated per service</div></div>
+            <div class="impact-card"><span class="impact-num">3</span><div class="impact-label">Scenarios supported</div></div>
+            <div class="impact-card"><span class="impact-num">Zero</span><div class="impact-label">Namespace/reference errors</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
   </div>
 </section>
 
