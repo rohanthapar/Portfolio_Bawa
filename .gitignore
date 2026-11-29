@@ -1,0 +1,9 @@
+# Raw recordings may contain personal data; publish only cleaned files in media/
+*.mov
+# Editable resumes stay local; publish the PDF only
+*.docx
+.DS_Store
+*.heic
+*.HEIC
+media/raw/
+WhatsApp Image*

@@ -2,40 +2,31 @@
 <html>
 <head>
 <meta charset="UTF-8">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Playfair+Display:wght@800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
 <style>
 * { margin:0; padding:0; box-sizing:border-box; }
-body { width:1200px; height:630px; background:#06060a; display:flex; align-items:center; justify-content:center; overflow:hidden; position:relative; }
-.orb1 { position:absolute; width:500px; height:500px; top:-15%; right:-5%; background:radial-gradient(circle, rgba(244,121,32,0.12) 0%, transparent 65%); filter:blur(60px); border-radius:50%; }
-.orb2 { position:absolute; width:350px; height:350px; bottom:-10%; left:-3%; background:radial-gradient(circle, rgba(90,40,200,0.08) 0%, transparent 65%); filter:blur(70px); border-radius:50%; }
-.card { position:relative; z-index:1; text-align:center; padding:0 80px; }
-.badge { display:inline-flex; align-items:center; gap:8px; padding:6px 16px; background:rgba(244,121,32,0.07); border:1px solid rgba(244,121,32,0.25); border-radius:100px; font-family:'Inter',sans-serif; font-size:13px; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:#f47920; margin-bottom:32px; }
-.dot { width:6px; height:6px; border-radius:50%; background:#f47920; }
-h1 { font-family:'Playfair Display',serif; font-size:64px; font-weight:900; color:#f0f0f5; line-height:1.1; letter-spacing:-0.025em; margin-bottom:20px; }
-h1 span { background:linear-gradient(135deg, #f47920, #ffaa60, #f47920); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
-.sub { font-family:'Inter',sans-serif; font-size:18px; color:#7878a0; line-height:1.7; max-width:600px; margin:0 auto 36px; }
-.stats { display:flex; gap:0; justify-content:center; border:1px solid rgba(255,255,255,0.07); border-radius:10px; overflow:hidden; background:rgba(255,255,255,0.015); }
-.stat { padding:16px 28px; border-right:1px solid rgba(255,255,255,0.07); text-align:center; }
-.stat:last-child { border-right:none; }
-.stat-num { font-family:'Playfair Display',serif; font-size:22px; font-weight:800; color:#f47920; line-height:1; margin-bottom:4px; }
-.stat-label { font-family:'Inter',sans-serif; font-size:10px; text-transform:uppercase; letter-spacing:0.1em; color:#404058; font-weight:500; }
-.url { font-family:'Inter',sans-serif; font-size:14px; color:#404058; position:absolute; bottom:28px; left:50%; transform:translateX(-50%); letter-spacing:0.02em; }
+body { width:1200px; height:630px; background:#FFFFFF; color:#0E1730; font-family:'IBM Plex Sans',sans-serif; padding:64px 72px; display:flex; flex-direction:column; }
+.eyebrow { font-family:'IBM Plex Mono',monospace; font-size:20px; color:#5A647B; display:flex; align-items:center; gap:12px; }
+.dot { width:11px; height:11px; border-radius:50%; background:#1C7343; }
+h1 { margin-top:34px; font-family:'Archivo',sans-serif; font-weight:800; font-stretch:112%; font-size:68px; line-height:1.02; letter-spacing:-0.025em; max-width:980px; }
+h1 em { font-style:normal; text-decoration:underline; text-decoration-color:#E8690F; text-decoration-thickness:6px; text-underline-offset:9px; }
+.figs { margin-top:auto; display:grid; grid-template-columns:repeat(4,1fr); border-top:3px solid #0E1730; }
+.figs > div { padding:18px 20px 0 0; }
+.figs > div + div { padding-left:20px; border-left:1px solid #DCE1EA; }
+.n { font-family:'Archivo',sans-serif; font-weight:800; font-stretch:108%; font-size:40px; line-height:1; }
+.l { margin-top:8px; font-family:'IBM Plex Mono',monospace; font-size:16px; color:#5A647B; }
+.name { position:absolute; top:64px; right:72px; font-family:'Archivo',sans-serif; font-weight:800; font-stretch:112%; font-size:24px; }
 </style>
 </head>
 <body>
-<div class="orb1"></div>
-<div class="orb2"></div>
-<div class="card">
-  <div class="badge"><div class="dot"></div>Product Manager &middot; IndianOil &middot; Fortune 500</div>
-  <h1>Rohan Bawa<br><span>Product Portfolio</span></h1>
-  <div class="sub">Loyalty, payments &amp; partner platforms for 10 Crore+ users</div>
-  <div class="stats">
-    <div class="stat"><div class="stat-num">10Cr+</div><div class="stat-label">Users</div></div>
-    <div class="stat"><div class="stat-num">18&times;</div><div class="stat-label">Growth</div></div>
-    <div class="stat"><div class="stat-num">&#8377;110Cr+</div><div class="stat-label">Liability Reduced</div></div>
-    <div class="stat"><div class="stat-num">15+</div><div class="stat-label">Partners</div></div>
-  </div>
+<div class="name">Rohan Bawa</div>
+<div class="eyebrow"><span class="dot"></span>Senior Officer, Information Systems · IndianOil</div>
+<h1>I design products at IndianOil and write <em>the backend</em> behind them.</h1>
+<div class="figs">
+  <div><div class="n">10 Cr+</div><div class="l">customers</div></div>
+  <div><div class="n">13,000+</div><div class="l">LPG distributors</div></div>
+  <div><div class="n">₹110 Cr</div><div class="l">liability retired</div></div>
+  <div><div class="n">GFF 2026</div><div class="l">India’s first in-car fuel payment</div></div>
 </div>
-<div class="url">rohanthapar.github.io/Portfolio_Bawa</div>
 </body>
 </html>
